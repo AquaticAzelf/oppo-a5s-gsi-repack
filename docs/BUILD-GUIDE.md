@@ -35,9 +35,9 @@ GSI .img.xz ──unsparse.py──▶ raw ext4 ──resize2fs──▶ mount
    │
    ├─ scripts/stage-bitg.py      (stage BiTGApps Core into product/, curated)
    ├─ scripts/build-image.sh     (the recipe — see below)
-   ├─ scripts/build-opt-system.sh (v8.0: bake the performance props)
+   ├─ scripts/build-opt-system.sh (v9.0: bake the performance props)
    ├─ e2fsck -f                  (filesystem must be clean)
-   └─ repack / copy              → los-custom-v8.0.img  (+ sha256)
+   └─ repack / copy              → los-custom-v9.0.img  (+ sha256)
 ```
 
 ## Image size and where the images live
@@ -52,7 +52,7 @@ future base GSI legitimately changes the size, update the gate and
 
 The large images are **not in git** (`.gitignore` excludes `*.img`, `*.7z`,
 `*.gz`, `*.zip`). They are attached to the
-[Releases](https://github.com/AquaticAzelf/oppo-a5s-gsi-repack/releases): v8.0
+[Releases](https://github.com/AquaticAzelf/oppo-a5s-gsi-repack/releases): v9.0
 carries the system image, v7.1 still carries the unchanged vendor and boot
 images. `scripts/verify-image.sh` checks the size and the live filesystem.
 
@@ -75,7 +75,7 @@ images. `scripts/verify-image.sh` checks the size and the live filesystem.
    system tree (ktv/soter/fingerprint/face service stubs).
 9. `e2fsck -f` → export → sha256.
 
-## The v8.0 performance props
+## The v9.0 performance props (also baked)
 
 `scripts/build-opt-system.sh` runs **after** `build-image.sh` and edits two
 files inside the mounted image:

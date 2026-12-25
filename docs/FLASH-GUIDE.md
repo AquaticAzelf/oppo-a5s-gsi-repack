@@ -67,27 +67,27 @@ Test it: `python mtk.py --help` should print usage.
 
 ## PHASE 2 — Download this ROM + verify
 
-1. From the **v8.0** release, download:
-   - `los-custom-v8.0.img.gz` — the system image
+1. From the **v9.0** release, download:
+   - `los-custom-v9.0.img.gz` — the system image
    - `SHA256SUMS.txt`
-2. From the **v7.1** release, also download (these are unchanged in v8.0 and are
+2. From the **v7.1** release, also download (these are unchanged in v9.0 and are
    not duplicated into the newer release):
    - `vendor-custom.img`
    - `boot-magisk.img`
 3. Extract the system image. On Windows 11 either works:
 
 ```bat
-tar -xzf los-custom-v8.0.img.gz
+tar -xzf los-custom-v9.0.img.gz
 ```
 
    …or install [7-Zip](https://7-zip.org), right-click the `.gz` → **Extract
-   here**. You should end up with `los-custom-v8.0.img` at
+   here**. You should end up with `los-custom-v9.0.img` at
    **1,900,544,000 bytes**.
 4. Verify everything (PowerShell or cmd, in the download folder):
 
 ```bat
-certutil -hashfile los-custom-v8.0.img.gz SHA256
-certutil -hashfile los-custom-v8.0.img SHA256
+certutil -hashfile los-custom-v9.0.img.gz SHA256
+certutil -hashfile los-custom-v9.0.img SHA256
 certutil -hashfile vendor-custom.img SHA256
 certutil -hashfile boot-magisk.img SHA256
 ```
@@ -107,8 +107,8 @@ You will do the same small ritual three times, once per partition.
 **The ritual:**
 
 > 1. Phone **powered OFF** completely (screen black, no charging icon).
-> 2. **Hold Volume-Down.**
-> 3. **Plug the USB cable** while still holding Volume-Down.
+> 2. Hold **Volume-Up + Volume-Down** together (or try **Volume-Down only** if that doesn't catch).
+> 3. **Plug the USB cable** while holding the button(s).
 > 4. Keep holding ~5 seconds. The screen stays **fully black** — that is
 >    correct (that's BROM mode). No logo, no charging animation.
 > 5. If you see a logo or anything on screen: you missed it — unplug, hold
@@ -117,7 +117,7 @@ You will do the same small ritual three times, once per partition.
 **Flash system** (1.9 GB — takes ~4–5 minutes at ~7 MB/s):
 
 ```bat
-python mtk.py w system path\to\los-custom-v8.0.img
+python mtk.py w system path\to\los-custom-v9.0.img
 ```
 
 Wait for `Wrote ... to sector ...` and 100%. Then **unplug**.
@@ -143,15 +143,19 @@ Unplug.
 
 ---
 
-## PHASE 6 — Format Data in TWRP
+## PHASE 6 — Wipe (keep data for updates)
 
-1. Boot TWRP recovery (power off, then your recovery key combo —
-   on this device: hold **Volume-Down + Power** until the recovery appears;
-   if it boots the ROM instead, power off and retry).
-2. TWRP will say it can't decrypt — that's expected.
-3. **Wipe → Format Data** → type `yes`. This is the real factory-grade wipe.
-4. **Wipe → Advanced Wipe →** tick **cache** and **dalvik** → swipe.
-5. **Reboot → System.**
+> **Normal v9.0 update (keep data):** TWRP **Wipe → Advanced Wipe → tick Dalvik/ART Cache + Cache only**. Do **NOT** tick Data. Do **NOT** Format Data.
+
+1. Boot TWRP (power off, then hold **Volume-Down + Power** until TWRP appears).
+2. **Wipe → Advanced Wipe →** tick **Dalvik / ART Cache** and **Cache** only → swipe.
+3. **Reboot → System.** First boot may take several minutes (dex2oat).
+
+### Clean install only (wipes all user data)
+Only if you are doing a fresh install and accept data loss:
+1. **Wipe → Format Data** → type `yes`.
+2. **Wipe → Advanced Wipe →** tick **Cache** and **Dalvik / ART Cache** → swipe.
+3. **Reboot → System.**
 
 ---
 

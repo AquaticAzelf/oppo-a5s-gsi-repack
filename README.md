@@ -20,11 +20,11 @@ Images are in [Releases](https://github.com/AquaticAzelf/oppo-a5s-gsi-repack/rel
 
 | Component | Version | Size | SHA-256 (first 16) | Release |
 |---|---|---|---|---|
-| System | v8.0 | 1,900,544,000 B | `2ca8d883d77b56e6` | v8.0 |
+| System | v9.0 | 1,900,544,000 B | `c0fdd1c07c2c8877` | v9.0 |
 | Vendor | v7.1, unchanged | 1,409,286,144 B | `3508b60550a7fe05` | v7.1 |
 | Boot | Magisk 30.7 patched | 11,407,360 B | `37fdd90e59e80501` | v7.1 |
 
-The v8.0 release ships the system image only. Vendor and boot were not changed, so if you already have v7.1 installed, keep those partitions and flash only the new system image. Download vendor and boot from the [v7.1 release](https://github.com/AquaticAzelf/oppo-a5s-gsi-repack/releases/tag/v7.1) only if you are coming from stock or v7.0. Full hashes and verification commands are in [release/SHA256SUMS.txt](release/SHA256SUMS.txt).
+The v9.0 release ships the system image only. Vendor and boot were not changed, so if you already have v7.1/v8.0 installed, keep those partitions and flash only the new system image. Download vendor and boot from the [v7.1 release](https://github.com/AquaticAzelf/oppo-a5s-gsi-repack/releases/tag/v7.1) only if you are coming from stock or v7.0. Full hashes and verification commands are in [release/SHA256SUMS.txt](release/SHA256SUMS.txt).
 
 Verify before flashing. A truncated download is the most common cause of a reported bootloop. The images are release assets, not git files, so a clone alone will not give you anything to flash.
 
@@ -33,11 +33,11 @@ Verify before flashing. A truncated download is the most common cause of a repor
 The complete walkthrough, including how to back up stock first, is [docs/FLASH-GUIDE.md](docs/FLASH-GUIDE.md). The short version:
 
 1. Back up your own `system`, `vendor`, and `boot` from BROM mode. This is your way back to stock.
-2. Install mtkclient on Windows. This device has no fastboot; every write happens in BROM with the Volume-Down plug-in dance.
-3. Download the three images and check every hash against `SHA256SUMS.txt`.
-4. Flash one partition per BROM session, in this order: `system`, `vendor`, `boot`.
-5. In TWRP: Format Data, wipe cache and dalvik, reboot to system.
-6. After first boot, enable USB debugging and Root debugging, then run `scripts/install-fix.bat`. It installs `fix.sh` and `perf-tune.sh`, which give you permissive SELinux, zram, and the runtime tunings on every boot.
+2. Install mtkclient. This device has no fastboot; BROM writes are done one partition per session.
+3. Download the image(s) and check every hash against `SHA256SUMS.txt`.
+4. Flash **system only** for a v9.0 update (vendor/boot unchanged from v7.1). TWRP **Install Image → System** works if TWRP is available; BROM/mtkclient also works.
+5. In TWRP: wipe **Dalvik/ART Cache + Cache only** (do not Format Data for a normal update), then reboot.
+6. First boot may take several minutes (dex2oat). v9.0 bakes permissive/zram/perf fixes into the image; `scripts/install-fix.bat` is still available as a fallback.
 
 Never write `preloader`, `boot1`, `boot2`, `nvram`, `nvdata`, `seccfg`, `lk`, `lk2`, `md1img`, or `tee1`/`tee2`. Doing so can lose your IMEI or hard-brick the phone.
 

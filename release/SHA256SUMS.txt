@@ -6,17 +6,25 @@
 # The archive hash verifies your DOWNLOAD. The .img hash verifies the file
 # after extraction. Check both if you extract.
 
-## v8.0 (2026-11-06) — current
+## v9.0 (2026-12-25) — current (system-only update)
+
+# download this, then extract:
+25f51392c5c8c7cccf02964d2813127690eec8ea3ba595ece9ae1dddb2cdbc28 *los-custom-v9.0.img.gz
+
+# hash of the file AFTER extraction (1,900,544,000 bytes):
+c0fdd1c07c2c8877a58a165b05cf5fe7ca0b28f81cf45dcf140c7af028df67c9 *los-custom-v9.0.img
+
+# vendor and boot are unchanged since v7.1 and are shared by v7.1/v8.0/v9.0:
+3508b60550a7fe05b51cd783b13b29115cb5cea0d99b9c1ff2b186767854e44b *vendor-custom.img
+37fdd90e59e805012704688a6c21efddc7717f32d798afe82d1655f4e7460446 *boot-magisk.img
+
+## v8.0 (2026-11-06) — previous
 
 # download this, then extract:
 b3a15c91c35049baf98c6ce4826f8eefc4e609efce76e5f7b10523ed3bc613db *los-custom-v8.0.img.gz
 
 # hash of the file AFTER extraction (1,900,544,000 bytes):
 2ca8d883d77b56e6ba71122a549fdc39b2359d88912e09e03bca0cd386b96097 *los-custom-v8.0.img
-
-# vendor and boot are unchanged since v7.1 and are shared by both releases:
-3508b60550a7fe05b51cd783b13b29115cb5cea0d99b9c1ff2b186767854e44b *vendor-custom.img
-37fdd90e59e805012704688a6c21efddc7717f32d798afe82d1655f4e7460446 *boot-magisk.img
 
 ## v7.1 (2026-10-26) — previous, still valid
 

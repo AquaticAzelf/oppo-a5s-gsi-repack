@@ -6,6 +6,8 @@
 *.zip
 *.bin
 build/
+build-work/
+inputs/
 work/
 out/
 
