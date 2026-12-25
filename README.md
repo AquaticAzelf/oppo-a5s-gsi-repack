@@ -52,9 +52,9 @@ If a write fails, repeat that partition's command. One partition per session mea
 | Audio | xHE-AAC decoder built from AOSP libxaac for armv7 NEON, grafted into the VNDK-27 OMX registry and into the plain-AAC slot, because Meta's HeroPlayer never falls back |
 | Vendor | 8 linker stubs remove the boot-time `CANNOT LINK` crash-loops |
 | Size | Unused VNDK 26/28 variants removed, about 360 MB |
-| Root | phh-su removed, Magisk only, no modules required. A factory reset costs about two minutes of setup, not a reflash |
+| Root | phh-su removed, Magisk only, no modules required. Normal system updates keep `/data` (wipe Dalvik/Cache only) |
 
-v8.0 is a performance release. Four properties are baked into the system image and were verified live on device:
+v9.0 keeps the v8.0 performance tuning and adds a verified clean rebuild + CPH1909 boot/zygote/keystore fixes. Four performance properties are baked into the system image and were verified live on device:
 
 | Property | Value | Why |
 |---|---|---|
