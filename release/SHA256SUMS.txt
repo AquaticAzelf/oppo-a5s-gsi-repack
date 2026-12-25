@@ -8,7 +8,16 @@
 
 ## v9.0 (2026-12-25) — current (system-only update)
 
-# download this, then extract:
+# GitHub release assets are split (150 MB parts). Download all parts, then reassemble:
+#   Windows:  copy /b los-custom-v9.0.img.gz.part-00+los-custom-v9.0.img.gz.part-01+los-custom-v9.0.img.gz.part-02+los-custom-v9.0.img.gz.part-03+los-custom-v9.0.img.gz.part-04 los-custom-v9.0.img.gz
+#   Linux:    cat los-custom-v9.0.img.gz.part-* > los-custom-v9.0.img.gz
+6d6a36772109588bd229283fafb7ee8903205913e99b79cf75cc67eaf814b07b *los-custom-v9.0.img.gz.part-00
+1279977be2fc99793aa95af5041e3b2a2f3c1fa1f90f3eeeb02fe12b29532d5a *los-custom-v9.0.img.gz.part-01
+cea8d956d871dadadbcbcbf112012ff511613c3e72dedad1b3b9c03555c9bba1 *los-custom-v9.0.img.gz.part-02
+78679cd58be411ced546e8fd92b3734da945bb9419f089b73a6a361b90713357 *los-custom-v9.0.img.gz.part-03
+f4253026bc16de741c0805d635ba1739cd63510a4e6be637f576338fade7fb64 *los-custom-v9.0.img.gz.part-04
+
+# hash of the reassembled download (then extract):
 25f51392c5c8c7cccf02964d2813127690eec8ea3ba595ece9ae1dddb2cdbc28 *los-custom-v9.0.img.gz
 
 # hash of the file AFTER extraction (1,900,544,000 bytes):

@@ -7,7 +7,7 @@ ROOT="${PROJECT_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
 # Needs root (loop mount + getfattr) inside Linux/WSL.
 set -u
 C=$ROOT
-IMG="${1:-$C/build/los-custom-v8.0.img}"
+IMG="${1:-$C/build/los-custom-v9.0.img}"
 MNT="${MNTDIR:-/tmp/verify-mount}"
 fail=0
 

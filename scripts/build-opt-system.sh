@@ -1,5 +1,5 @@
 #!/bin/sh
-# build-opt-system.sh — bake the v8.0 performance properties into a system image.
+# build-opt-system.sh — bake performance properties into a system image (v8.0 baseline; also used in v9.0 flow).
 #
 # Usage (inside WSL/Linux, as root):
 #   sh build-opt-system.sh <source-system.img> <output-system.img>

@@ -68,21 +68,27 @@ Test it: `python mtk.py --help` should print usage.
 ## PHASE 2 — Download this ROM + verify
 
 1. From the **v9.0** release, download:
-   - `los-custom-v9.0.img.gz` — the system image
+   - `los-custom-v9.0.img.gz.part-00` … `los-custom-v9.0.img.gz.part-04` — the system image (split into 150 MB parts)
+   - `los-custom-v9.0.img.sha256`
    - `SHA256SUMS.txt`
 2. From the **v7.1** release, also download (these are unchanged in v9.0 and are
    not duplicated into the newer release):
    - `vendor-custom.img`
    - `boot-magisk.img`
-3. Extract the system image. On Windows 11 either works:
+3. Reassemble and extract the system image. On Windows (PowerShell/cmd, in the download folder):
 
 ```bat
-tar -xzf los-custom-v9.0.img.gz
+copy /b los-custom-v9.0.img.gz.part-00+los-custom-v9.0.img.gz.part-01+los-custom-v9.0.img.gz.part-02+los-custom-v9.0.img.gz.part-03+los-custom-v9.0.img.gz.part-04 los-custom-v9.0.img.gz
 ```
 
-   …or install [7-Zip](https://7-zip.org), right-click the `.gz` → **Extract
-   here**. You should end up with `los-custom-v9.0.img` at
-   **1,900,544,000 bytes**.
+   Then extract with [7-Zip](https://7-zip.org) (right-click `.gz` → **Extract here**), or on Linux/macOS/WSL:
+
+```bash
+cat los-custom-v9.0.img.gz.part-* > los-custom-v9.0.img.gz
+gzip -dc los-custom-v9.0.img.gz > los-custom-v9.0.img
+```
+
+   You should end up with `los-custom-v9.0.img` at **1,900,544,000 bytes**.
 4. Verify everything (PowerShell or cmd, in the download folder):
 
 ```bat

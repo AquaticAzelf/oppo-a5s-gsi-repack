@@ -1,5 +1,17 @@
 # Changelog
 
+## v9.0 (2026-12-25) — clean offline rebuild + CPH1909 fixes
+
+Built from verified Andy Yan LineageOS 17.1 PHH GSI (`treble_arm64_avS`, 20210808) with verified v8.0 CPH1909 fixes baked in.
+
+- **Fixed: boot/zygote crash loop (32/64-bit).** Restored clean v8.0 `framework.jar` (64-bit zygote `AudioTrack` RegisterNatives failure) and 32-bit `libcamera2ndk.so` (corrupted ELF/XML overwrite causing zygote32 dlopen failure).
+- **Fixed: keystore crashloop on broken images.** v9.0 verified on device with `keystore`/`zygote`/`system_server` stable; no tombstones/ANRs.
+- **Added: reproducible offline builder.** `scripts/build-clean-image.py` + 39-test regression suite (`tests/test_clean_build.py`), SHA256-gated inputs, e2fsck/integrity/DEX checks.
+- **Debloat/cleanup (kept v8.0 parity).** Removed VNDK 26/28 (kept 27/29), removed non-OPPO/non-MTK foreign treble overlays, removed ASan/UBSan runtimes, removed `xbin` bloat, removed terminfo/hyphen-data bloat.
+- **Baked CPH1909 fixes.** A5s `build.prop` identity/treble/PHH flags, permissive SELinux, zram init, factory HAL stop, camera HAL watchdog, perf-tune, post-boot-zram, `libaudiocustparam` vendor shim.
+- **Retained v8.0 performance tuning.** Triple buffering, SF 3 buffers, lmkd kill timeout 1000ms, no boot animation, iorapd off.
+- Verified on device after flash: `sys.boot_completed=1`, `/data` preserved, SELinux permissive, stable services.
+
 ## v8.0 (2026-11-06) — performance release, verified on device
 
 No new features. Four properties baked into the system image; everything from

@@ -29,7 +29,7 @@
 <main>
   <h1>OPPO A5s GSI repack — LineageOS 17.1 with fixes (Android 10)</h1>
   <p>
-    <span class="badge">v8.0</span>
+    <span class="badge">v9.0</span>
     <span class="badge">LineageOS 17.1</span><span class="badge">Android 10</span>
     <span class="badge">CPH1909 / AX5s</span><span class="badge">Helio P35 (MT6765)</span>
     <span class="badge">Magisk root</span><span class="badge">Zero modules</span>
@@ -38,7 +38,7 @@
   (model CPH1909, also sold as <strong>OPPO AX5s</strong>), replacing ColorOS with a
   clean Android 10 build. To be precise: this is an existing GSI with fixes and
   scripts, not a ROM built from source. Everything important is baked into the
-  system image — a factory reset costs you about two minutes of re-setup, not a
+  system image — a normal update keeps your data (wipe Dalvik/Cache only), not a
   re-flash.</p>
 
   <p>
@@ -59,8 +59,7 @@
     <li><strong>Battery &amp; memory</strong> — 1.5 GB zram swap and GMS battery
         optimization applied every boot; VNDK trimmed by ~360 MB.</li>
     <li><strong>Magisk root</strong> — patched boot image included; no modules required.</li>
-    <li><strong>v8.0 performance</strong> — triple buffering, a lmkd that aims before it
-        kills, and no boot animation. Measured, not claimed: see
+    <li><strong>v9.0 clean rebuild</strong> — offline verified rebuild, extra bloat removed (VNDK 26/28, foreign treble overlays, ASan/xbin clutter), CPH1909 boot/zygote/keystore fixes baked in, and the v8.0 performance tuning retained. Measured, not claimed: see
         <code>docs/PERFORMANCE.md</code>.</li>
   </ul>
 

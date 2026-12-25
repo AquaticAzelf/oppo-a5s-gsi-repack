@@ -30,7 +30,7 @@ Do not "fix" these without new on-device evidence. Each one cost real time to le
 - Do not create the `phh/secure` flag. It makes phh-securize force SELinux back to Enforcing after our permissive rc. `phh-su` is removed and Magisk is the only root.
 - Flash order is `system`, then `vendor`, then `boot`, one partition per BROM session via mtkclient. Never write `preloader`, `boot1`, `boot2`, `nvram`, `nvdata`, `seccfg`, `lk`, `lk2`, `md1img`, or `tee1`/`tee2`.
 - The published system image is exactly 1,900,544,000 bytes. `build-image.sh` and `verify-image.sh` gate on `EXPECTED_SYSTEM_SIZE`. If image content or size changes, update that gate, `release/SHA256SUMS.txt`, the README download table, and the release notes together.
-- v8.0 ships system only. Vendor and boot are unchanged from v7.1 and are not duplicated into newer releases.
+- v9.0 ships system only. Vendor and boot are unchanged from v7.1 and are not duplicated into newer releases.
 - Fingerprint and face unlock, Vulkan, the battery temperature reading, and the parked custom kernel are accepted limits. Do not reopen them. Do not re-test anything in the "What has been eliminated" section of `docs/KERNEL.md`.
 
 ## Build order
@@ -40,7 +40,7 @@ GSI .img.xz -> unsparse.py -> raw ext4 -> resize2fs -> mount
   stage-bitg.py        stage BiTGApps Core
   build-image.sh       debloat, linker stubs, VNDK trim, permissive rc,
                        zram, xAAC OMX graft, OPPO glue libs
-  build-opt-system.sh  bake the v8.0 properties, verify inside the mount
+  build-opt-system.sh  bake the v8.0 performance properties, verify inside the mount
   verify-image.sh, verify-vendor.sh, verify-v7-labels.sh   gates
 ```
 
