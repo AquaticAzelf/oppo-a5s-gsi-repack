@@ -694,6 +694,7 @@ def build(base_xz=None, output=None, aggressive=True):
         "ro.logd.size.stats": "64K",
         "dalvik.vm.dex2oat-threads": "2",
         "dalvik.vm.boot-dex2oat-threads": "2",
+        "ro.cph1909.repack.version": "v9.1-wip",
     })
     pd = set_props(read_file(raw, "etc/prop.default").decode("utf-8", "replace"), {
         "ro.iorapd.enable": "false",

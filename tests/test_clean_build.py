@@ -195,6 +195,7 @@ class BuiltImageTests(unittest.TestCase):
             "debug.sf.nobootanimation=1",
             "persist.sys.phh.disable_audio_effects=1",
             "dalvik.vm.dex2oat-threads=2",
+            "ro.cph1909.repack.version=v9.1-wip",
         ):
             self.assertIn(line, bp)
         self.assertIn("ro.iorapd.enable=false", pd)
