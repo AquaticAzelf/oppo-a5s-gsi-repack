@@ -95,7 +95,7 @@ The two scripts in `/data/adb/post-fs-data.d` set permissive SELinux, zram, and 
 
 ## Troubleshooting
 
-- **Apps crash and then won’t reopen until reboot:** usually a WebView/provider crash or memory pressure on 3 GB RAM. Before rebooting, capture logs with `scripts/collect-crash-logs.sh` (or `adb logcat -b crash -d`, `adb shell dumpsys webviewupdate`, `adb shell dumpsys meminfo`). Try updating **Android System WebView** and **Chrome** together, then reboot. If it repeats, clear WebView cache/data and confirm only one working WebView provider is selected.
+- **Apps crash and then won’t reopen until reboot:** usually a WebView/provider crash or memory pressure on 3 GB RAM. Before rebooting, capture logs with `scripts/collect-crash-logs.sh`. For a non-destructive soft recovery try `scripts/recover-apps.sh [package]` (shows WebView/memory, force-stops one app if given, kills cached processes). If it repeats, update **Android System WebView** and **Chrome** together, then reboot; clear WebView cache/data and confirm one working provider is selected.
 - **Play-protected apps (X/Claude/etc.) won’t log in:** register the GSF ID at <https://www.google.com/android/uncertified/> (see Flash guide), clear Play Store/Play Services, reboot. Unlocked bootloader + test-keys + root may still fail strong Play Integrity.
 
 ## Build it yourself
