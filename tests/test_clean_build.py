@@ -234,10 +234,25 @@ class BuiltImageTests(unittest.TestCase):
             # boot animation payload is unused: debug.sf.nobootanimation=1 is baked.
             "media/bootanimation.zip",
         }
+        keep_overlays = {
+            "treble-overlay-NightMode.apk", "treble-overlay-devinputjack.apk",
+            "treble-overlay-gestures.apk", "treble-overlay-mtk-ims.apk",
+            "treble-overlay-misc-aod-systemui.apk", "treble-overlay-misc-aod.apk",
+            "treble-overlay-misc-dt2w.apk", "treble-overlay-misc-minimal-brightness.apk",
+            "treble-overlay-oppo-peqm00-systemui.apk", "treble-overlay-oppo-peqm00.apk",
+            "treble-overlay-tethering.apk", "treble-overlay-webview.apk",
+            "treble-overlay-wifi5g.apk",
+        }
+        def allowed(path):
+            name = path.rsplit("/", 1)[-1]
+            return path in allow_drop or (path.startswith("product/overlay/treble-overlay-") and path.endswith(".apk") and name not in keep_overlays)
         if V8_REF.is_file():
             v8 = set(b["list_files"](str(V8_REF)))
-            self.assertEqual(v8 - names - allow_drop, set(), "v8-only files missing from v9")
-        self.assertFalse(any(p in names for p in allow_drop), "allow-drop files should be removed")
+            missing = {p for p in (v8 - names) if not allowed(p)}
+            self.assertEqual(missing, set(), "v8-only files missing from v9")
+        self.assertNotIn("media/bootanimation.zip", names)
+        leftover_foreign = [p for p in names if p.startswith("product/overlay/treble-overlay-") and p.rsplit("/",1)[-1] not in keep_overlays]
+        self.assertEqual(leftover_foreign, [], leftover_foreign)
         for prefix in ("lib/vndk-26/", "lib/vndk-28/", "lib/vndk-sp-26/", "lib/vndk-sp-28/",
                        "lib64/vndk-26/", "lib64/vndk-28/", "lib64/vndk-sp-26/", "lib64/vndk-sp-28/"):
             self.assertEqual([p for p in names if p.startswith(prefix)], [], prefix)

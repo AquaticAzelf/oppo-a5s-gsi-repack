@@ -38,9 +38,10 @@ iorapd enable, phh-secure, Vulkan/renderer forcing, fake 120Hz, aggressive min_f
 ## v9.1 WIP build (local, not released)
 - Built: `build-work/los-custom-v9.0.img` (name unchanged until version bump decision)
 - Size: 1900544000 bytes
-- SHA256: 59b595caa486f9bd3df12ef8b0dc607fddf102c29cf1192e405ee597a4706d6e
-- Changes vs v9.0: baked perf-tune adds `add_random=0` and boot_completed-gated animation scaling; adds one-shot `fstrim-boot` service/script; device-fixes 20-perf synced; explicit v8 allow-drop removes unused `media/bootanimation.zip` (bootanimation already disabled by prop).
+- SHA256: b2542d0ffc808f81be1a55eee39790e5e723bab12907527c254a6acc9d3dd2ec
+- Changes vs v9.0: baked perf-tune adds `add_random=0` and boot_completed-gated animation scaling; adds one-shot `fstrim-boot` service/script; device-fixes 20-perf synced; explicit v8 allow-drop removes unused `media/bootanimation.zip` and enforces foreign-treble-overlay removal (keeps OPPO/MTK/generic).
 - Tests: `python3 -m unittest discover -s tests` => 40 tests, OK (1 skipped: v8 ref image not present).
+- Note: local rebuild hash may vary across runs if upstream tooling is non-deterministic; size/e2fsck/integrity/tests are the gates.
 
 ## Crash-log capture
 Use `scripts/collect-crash-logs.sh` before reboot when the "app crashes then won't reopen" symptom appears.

@@ -358,6 +358,21 @@ def build(base_xz=None, output=None, aggressive=True):
     v8_parity_allow_drop = {
         "media/bootanimation.zip",
     }
+    keep_overlays = {
+        "treble-overlay-NightMode.apk", "treble-overlay-devinputjack.apk",
+        "treble-overlay-gestures.apk", "treble-overlay-mtk-ims.apk",
+        "treble-overlay-misc-aod-systemui.apk", "treble-overlay-misc-aod.apk",
+        "treble-overlay-misc-dt2w.apk", "treble-overlay-misc-minimal-brightness.apk",
+        "treble-overlay-oppo-peqm00-systemui.apk", "treble-overlay-oppo-peqm00.apk",
+        "treble-overlay-tethering.apk", "treble-overlay-webview.apk",
+        "treble-overlay-wifi5g.apk",
+    }
+
+    def allow_v8_drop(path):
+        if path in v8_parity_allow_drop:
+            return True
+        name = os.path.basename(path)
+        return path.startswith("product/overlay/treble-overlay-") and path.endswith(".apk") and name not in keep_overlays
 
     if aggressive:
         # CPH1909-specific trims proven safe by the working v8.0 image:
@@ -378,15 +393,7 @@ def build(base_xz=None, output=None, aggressive=True):
             "media/bootanimation.zip",
         ]
         # Only remove device-specific treble-overlay APKs for other vendors.
-        keep_overlays = {
-            "treble-overlay-NightMode.apk", "treble-overlay-devinputjack.apk",
-            "treble-overlay-gestures.apk", "treble-overlay-mtk-ims.apk",
-            "treble-overlay-misc-aod-systemui.apk", "treble-overlay-misc-aod.apk",
-            "treble-overlay-misc-dt2w.apk", "treble-overlay-misc-minimal-brightness.apk",
-            "treble-overlay-oppo-peqm00-systemui.apk", "treble-overlay-oppo-peqm00.apk",
-            "treble-overlay-tethering.apk", "treble-overlay-webview.apk",
-            "treble-overlay-wifi5g.apk",
-        }
+
         overlay_files = {f for f in existing if f.startswith("product/overlay/treble-overlay-")
                          and f.endswith(".apk")}
         remove_exact += [f for f in overlay_files
@@ -401,7 +408,7 @@ def build(base_xz=None, output=None, aggressive=True):
     # except explicitly audited allow-drops.
     if V8_REF.is_file():
         v8_files = set(list_files(str(V8_REF)))
-        remove_exact = [p for p in remove_exact if p in v8_parity_allow_drop or
+        remove_exact = [p for p in remove_exact if allow_v8_drop(p) or
                         (p not in v8_files and not any(f.startswith(p + "/") for f in v8_files))]
 
     # Resolve directory targets to their contained files; debugfs rmdir is
