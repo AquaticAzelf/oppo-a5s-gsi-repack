@@ -696,6 +696,7 @@ def build(base_xz=None, output=None, aggressive=True):
         "dalvik.vm.boot-dex2oat-threads": "2",
         "ro.cph1909.repack.version": "v9.1-wip",
         "ro.cph1909.repack.device": "CPH1909",
+        "ro.cph1909.repack.build": "2026-12-26",
     })
     pd = set_props(read_file(raw, "etc/prop.default").decode("utf-8", "replace"), {
         "ro.iorapd.enable": "false",

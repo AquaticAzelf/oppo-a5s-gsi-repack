@@ -197,6 +197,7 @@ class BuiltImageTests(unittest.TestCase):
             "dalvik.vm.dex2oat-threads=2",
             "ro.cph1909.repack.version=v9.1-wip",
             "ro.cph1909.repack.device=CPH1909",
+            "ro.cph1909.repack.build=2026-12-26",
         ):
             self.assertIn(line, bp)
         self.assertIn("ro.iorapd.enable=false", pd)
