@@ -34,3 +34,13 @@ Candidate A/Bs (one at a time):
 
 ## Do not do
 iorapd enable, phh-secure, Vulkan/renderer forcing, fake 120Hz, aggressive min_free_kbytes, PPM/GED/GPU OC, random prop packs, RAM cleaners, drop_caches loops, dexopt everything to speed.
+
+## v9.1 WIP build (local, not released)
+- Built: `build-work/los-custom-v9.0.img` (name unchanged until version bump decision)
+- Size: 1900544000 bytes
+- SHA256: 04e27269cb25dc9a67dd3a5b669c206d26b079c31f1b17de00de817afd9dbc9e
+- Changes vs v9.0: baked perf-tune adds `add_random=0` and boot_completed-gated animation scaling; adds one-shot `fstrim-boot` service/script; device-fixes 20-perf synced.
+- Tests: `python3 -m unittest discover -s tests` => 40 tests, OK (1 skipped: v8 ref image not present).
+
+## Crash-log capture
+Use `scripts/collect-crash-logs.sh` before reboot when the "app crashes then won't reopen" symptom appears.

@@ -222,7 +222,7 @@ class BuiltImageTests(unittest.TestCase):
         self.assertIn("class main", rc)
         self.assertNotIn("post_fs_data", rc)
         perf = b["read_file"](str(V9_IMG), "bin/perf-tune.sh").decode()
-        for needle in ("vm.page-cluster", "vm.watermark_scale_factor", "vm.dirty_ratio",
+        for needle in ("/proc/sys/vm/page-cluster", "/proc/sys/vm/watermark_scale_factor", "/proc/sys/vm/dirty_ratio",
                        "read_ahead_kb", "add_random", "rq_affinity", "schedtune.boost",
                        "window_animation_scale"):
             self.assertIn(needle, perf)
