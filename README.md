@@ -93,6 +93,11 @@ VENDOR  Linker stubs, survives factory resets
 
 The two scripts in `/data/adb/post-fs-data.d` set permissive SELinux, zram, and the runtime tunings. Everything else is baked into the images. The fix has to live there because this device's stock boot ramdisk never executes trigger blocks from `/system/etc/init`. Services run, triggers do not, and that was confirmed across four builds. Magisk's post-fs-data stage is the one mechanism that never fails here.
 
+## Troubleshooting
+
+- **Apps crash and then won’t reopen until reboot:** usually a WebView/provider crash or memory pressure on 3 GB RAM. Before rebooting, capture logs with `scripts/collect-crash-logs.sh` (or `adb logcat -b crash -d`, `adb shell dumpsys webviewupdate`, `adb shell dumpsys meminfo`). Try updating **Android System WebView** and **Chrome** together, then reboot. If it repeats, clear WebView cache/data and confirm only one working WebView provider is selected.
+- **Play-protected apps (X/Claude/etc.) won’t log in:** register the GSF ID at <https://www.google.com/android/uncertified/> (see Flash guide), clear Play Store/Play Services, reboot. Unlocked bootloader + test-keys + root may still fail strong Play Integrity.
+
 ## Build it yourself
 
 The system image is reproducible from public inputs: a LineageOS 17.1 GSI base plus the scripts in this repo. The vendor image needs your own stock vendor backup. OPPO's proprietary blobs are not distributed here. See [docs/BUILD-GUIDE.md](docs/BUILD-GUIDE.md).
