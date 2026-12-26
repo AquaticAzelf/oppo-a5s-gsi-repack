@@ -351,6 +351,14 @@ def build(base_xz=None, output=None, aggressive=True):
         "lib/vndk-26", "lib/vndk-28", "lib/vndk-sp-26", "lib/vndk-sp-28",
         "lib64/vndk-26", "lib64/vndk-28", "lib64/vndk-sp-26", "lib64/vndk-sp-28",
     ]
+    # Intentional v8 deltas (explicitly audited). Keep this list tiny.
+    # bootanimation.zip: safe because debug.sf.nobootanimation=1 is baked and
+    # v9 disables bootanim service behavior; removing payload only frees space
+    # inside the fixed-size image.
+    v8_parity_allow_drop = {
+        "media/bootanimation.zip",
+    }
+
     if aggressive:
         # CPH1909-specific trims proven safe by the working v8.0 image:
         # foreign-vendor RRO overlays, VNDK 26/28 linker configs, ASan/UBSan
@@ -367,6 +375,7 @@ def build(base_xz=None, output=None, aggressive=True):
             "lib/lib7z.so", "xbin/7z", "xbin/rsync", "xbin/nano", "xbin/unrar",
             "xbin/htop", "xbin/zip", "xbin/pigz", "xbin/wget",
             "usr/hyphen-data", "etc/nano", "etc/terminfo", "etc/textclassifier",
+            "media/bootanimation.zip",
         ]
         # Only remove device-specific treble-overlay APKs for other vendors.
         keep_overlays = {
@@ -388,11 +397,12 @@ def build(base_xz=None, output=None, aggressive=True):
         remove_exact += sorted(phh_files)
 
     # The known-good v8.0 image is the feature-parity baseline: never remove a
-    # path that shipped in v8.0, even when an aggressive rule mentions it.
+    # path that shipped in v8.0, even when an aggressive rule mentions it,
+    # except explicitly audited allow-drops.
     if V8_REF.is_file():
         v8_files = set(list_files(str(V8_REF)))
-        remove_exact = [p for p in remove_exact if p not in v8_files and
-                        not any(f.startswith(p + "/") for f in v8_files)]
+        remove_exact = [p for p in remove_exact if p in v8_parity_allow_drop or
+                        (p not in v8_files and not any(f.startswith(p + "/") for f in v8_files))]
 
     # Resolve directory targets to their contained files; debugfs rmdir is
     # unreliable on populated trees, so delete files deepest-first and then
