@@ -38,8 +38,8 @@ iorapd enable, phh-secure, Vulkan/renderer forcing, fake 120Hz, aggressive min_f
 ## v9.1 WIP build (local, not released)
 - Built: `build-work/los-custom-v9.0.img` (name unchanged until version bump decision)
 - Size: 1900544000 bytes
-- SHA256: 97c7fbad480784f48cc135af5de9049f508fdba223ae8d269469a38af7519b96
-- Changes vs v9.0: baked perf-tune adds `add_random=0` and boot_completed-gated animation scaling; adds one-shot `fstrim-boot` service/script; device-fixes 20-perf synced; explicit v8 allow-drop removes unused `media/bootanimation.zip` and enforces foreign-treble-overlay removal (keeps OPPO/MTK/generic); adds `ro.cph1909.repack.version=v9.1-wip`, `ro.cph1909.repack.device=CPH1909`, `ro.cph1909.repack.build=2026-12-26`.
+- SHA256: e6f776f58e21807c50f3a811e697fb22315807c9feef21310a4a7ec48cb6f3f0
+- Changes vs v9.0: baked perf-tune adds `add_random=0` and boot_completed-gated animation scaling; adds one-shot `fstrim-boot` service/script; device-fixes 20-perf synced; explicit v8 allow-drop removes unused `media/bootanimation.zip`, foreign treble overlays (keeps OPPO/MTK/generic), and dead `priv-app/Tag` (NFC stack removed); adds `ro.cph1909.repack.version=v9.1-wip`, `ro.cph1909.repack.device=CPH1909`, `ro.cph1909.repack.build=2026-12-26`.
 - Tests: `python3 -m unittest discover -s tests` => 40 tests, OK (1 skipped: v8 ref image not present).
 - Note: local rebuild hash may vary across runs if upstream tooling is non-deterministic; size/e2fsck/integrity/tests are the gates.
 

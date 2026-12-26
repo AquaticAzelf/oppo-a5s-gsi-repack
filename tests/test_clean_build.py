@@ -236,6 +236,8 @@ class BuiltImageTests(unittest.TestCase):
         allow_drop = {
             # boot animation payload is unused: debug.sf.nobootanimation=1 is baked.
             "media/bootanimation.zip",
+            # NFC stack removed (NfcNci/SecureElement); Tag is dead on CPH1909.
+            "priv-app/Tag",
         }
         keep_overlays = {
             "treble-overlay-NightMode.apk", "treble-overlay-devinputjack.apk",
@@ -254,6 +256,7 @@ class BuiltImageTests(unittest.TestCase):
             missing = {p for p in (v8 - names) if not allowed(p)}
             self.assertEqual(missing, set(), "v8-only files missing from v9")
         self.assertNotIn("media/bootanimation.zip", names)
+        self.assertFalse(any(p == "priv-app/Tag" or p.startswith("priv-app/Tag/") for p in names), "Tag should be removed")
         leftover_foreign = [p for p in names if p.startswith("product/overlay/treble-overlay-") and p.rsplit("/",1)[-1] not in keep_overlays]
         self.assertEqual(leftover_foreign, [], leftover_foreign)
         for prefix in ("lib/vndk-26/", "lib/vndk-28/", "lib/vndk-sp-26/", "lib/vndk-sp-28/",

@@ -346,6 +346,7 @@ def build(base_xz=None, output=None, aggressive=True):
         "product/etc/permissions/com.android.contacts.xml", "xbin/su",
         "bin/phh-su", "etc/init/su.rc", "fonts/NotoSerifCJK-Regular.ttc",
         "bin/gdbserver", "bin/gdbserver64", "bin/strace", "bin/tcpdump", "bin/simpleperf",
+        "priv-app/Tag",
     ]
     remove_dirs = [
         "lib/vndk-26", "lib/vndk-28", "lib/vndk-sp-26", "lib/vndk-sp-28",
@@ -355,8 +356,10 @@ def build(base_xz=None, output=None, aggressive=True):
     # bootanimation.zip: safe because debug.sf.nobootanimation=1 is baked and
     # v9 disables bootanim service behavior; removing payload only frees space
     # inside the fixed-size image.
+    # priv-app/Tag: NFC stack (NfcNci/SecureElement) removed in v8; Tag is dead.
     v8_parity_allow_drop = {
         "media/bootanimation.zip",
+        "priv-app/Tag",
     }
     keep_overlays = {
         "treble-overlay-NightMode.apk", "treble-overlay-devinputjack.apk",
