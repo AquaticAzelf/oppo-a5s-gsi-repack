@@ -13,8 +13,9 @@ REM Create the directory BEFORE pushing, or the first push fails.
 %ADB% push "%~dp0fix.sh" /data/adb/post-fs-data.d/fix.sh
 REM Tier-A runtime tuning from docs/PERFORMANCE.md - deployed as 20-perf.sh.
 %ADB% push "%~dp0perf-tune.sh" /data/adb/post-fs-data.d/20-perf.sh
-%ADB% shell "chmod 755 /data/adb/post-fs-data.d/fix.sh /data/adb/post-fs-data.d/20-perf.sh"
-%ADB% shell "restorecon /data/adb/post-fs-data.d/fix.sh /data/adb/post-fs-data.d/20-perf.sh"
+%ADB% push "%~dp0device-fixes\30-fstrim-boot.sh" /data/adb/post-fs-data.d/30-fstrim-boot.sh
+%ADB% shell "chmod 755 /data/adb/post-fs-data.d/fix.sh /data/adb/post-fs-data.d/20-perf.sh /data/adb/post-fs-data.d/30-fstrim-boot.sh"
+%ADB% shell "restorecon /data/adb/post-fs-data.d/fix.sh /data/adb/post-fs-data.d/20-perf.sh /data/adb/post-fs-data.d/30-fstrim-boot.sh"
 %ADB% shell "setenforce 0"
 %ADB% shell "sh /system/bin/zram-init.sh"
 echo.

@@ -554,7 +554,16 @@ def build(base_xz=None, output=None, aggressive=True):
             b"  done\n"
             b") </dev/null >/dev/null 2>&1 &\n"
             b"exit 0\n", 0o755),
-        "etc/init/99-perf-tune.rc": (rc_service("perf-tune", "perf-tune.sh", "late_start").encode(), 0o644),        "bin/perf-tune.sh": (
+        "etc/init/99-perf-tune.rc": (rc_service("perf-tune", "perf-tune.sh", "late_start").encode(), 0o644),
+        "etc/init/99-fstrim-boot.rc": (rc_service("fstrim-boot", "fstrim-boot.sh", "late_start").encode(), 0o644),
+        "bin/fstrim-boot.sh": (
+            b"#!/system/bin/sh\n"
+            b"# One-shot fstrim after boot (eMMC maintenance). Safe to run; Android may also schedule fstrim.\n"
+            b"while [ \"$(getprop sys.boot_completed)\" != \"1\" ]; do sleep 5; done\n"
+            b"sleep 30\n"
+            b"fstrim -v /data >/dev/null 2>&1\n"
+            b"fstrim -v /cache >/dev/null 2>&1\n"
+            b"exit 0\n", 0o755),        "bin/perf-tune.sh": (
             b"#!/system/bin/sh\n"
             b"# Tier-A runtime tuning baked into /system (no /data script needed).\n"
             b"w() { [ -e \"$1\" ] && echo \"$2\" > \"$1\" 2>/dev/null; }\n"
@@ -567,6 +576,7 @@ def build(base_xz=None, output=None, aggressive=True):
             b"    w \"$q/read_ahead_kb\" 128\n"
             b"    w \"$q/nr_requests\" 128\n"
             b"    w \"$q/iostats\" 0\n"
+            b"    w \"$q/add_random\" 0\n"
             b"    w \"$q/rq_affinity\" 1\n"
             b"    w \"$q/rotational\" 0\n"
             b"done\n"
@@ -589,6 +599,8 @@ def build(base_xz=None, output=None, aggressive=True):
             b"w /proc/sys/kernel/sched_min_granularity_ns 1500000\n"
             b"w /proc/sys/kernel/sched_wakeup_granularity_ns 1000000\n"
             b"w /proc/sys/kernel/sched_child_runs_first 1\n"
+            b"# Apply animation scales after settings provider is ready.\n"
+            b"while [ \"$(getprop sys.boot_completed)\" != \"1\" ]; do sleep 2; done\n"
             b"settings put global window_animation_scale 0.5 >/dev/null 2>&1\n"
             b"settings put global transition_animation_scale 0.5 >/dev/null 2>&1\n"
             b"settings put global animator_duration_scale 0.5 >/dev/null 2>&1\n", 0o755),

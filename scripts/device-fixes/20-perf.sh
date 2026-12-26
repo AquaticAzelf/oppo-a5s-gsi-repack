@@ -33,6 +33,7 @@ for dev in mmcblk0 mmcblk1; do
     w "$q/read_ahead_kb" 128
     w "$q/nr_requests"   128
     w "$q/iostats"       0
+    w "$q/add_random"    0
     w "$q/rq_affinity"   1
     w "$q/rotational"    0
 done
@@ -50,6 +51,8 @@ w /proc/sys/vm/swappiness            100
 w /proc/sys/vm/page-cluster            0
 w /proc/sys/vm/watermark_scale_factor 125
 w /proc/sys/vm/min_free_kbytes       16384
+w /proc/sys/vm/vfs_cache_pressure    150
+w /proc/sys/vm/stat_interval          20
 
 # --------------------------------------------------------------- stune (A4)
 # MT6765 is HMP+WALT, not EAS — there is no /sys/kernel/hmp. This is the lever.
@@ -66,5 +69,10 @@ w /proc/sys/kernel/sched_latency_ns            10000000
 w /proc/sys/kernel/sched_min_granularity_ns    1500000
 w /proc/sys/kernel/sched_wakeup_granularity_ns 1000000
 w /proc/sys/kernel/sched_child_runs_first      1
+
+# UI feel (harmless if settings service not ready yet)
+settings put global window_animation_scale 0.5 >/dev/null 2>&1
+settings put global transition_animation_scale 0.5 >/dev/null 2>&1
+settings put global animator_duration_scale 0.5 >/dev/null 2>&1
 
 echo "=== done ==="

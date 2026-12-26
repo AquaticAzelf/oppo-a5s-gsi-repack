@@ -102,6 +102,20 @@ class CleanBuildInterfaceTests(unittest.TestCase):
                 b["verify_inputs"](bad)
 
 
+
+    def test_builder_perf_tune_contains_safe_tunables(self):
+        src = (pathlib.Path(__file__).resolve().parents[1] / "scripts" / "build-clean-image.py").read_text()
+        for needle in (
+            '/proc/sys/vm/page-cluster', '/proc/sys/vm/watermark_scale_factor', '/proc/sys/vm/min_free_kbytes',
+            '/proc/sys/vm/dirty_ratio', '/proc/sys/vm/dirty_background_ratio', 'add_random',
+            'read_ahead_kb', 'rq_affinity', 'iostats', 'fstrim-boot.sh',
+            'sys.boot_completed', 'schedtune.boost',
+        ):
+            self.assertIn(needle, src)
+        fix = (pathlib.Path(__file__).resolve().parents[1] / "scripts" / "device-fixes" / "20-perf.sh").read_text()
+        for needle in ('add_random', 'vfs_cache_pressure', 'stat_interval', 'window_animation_scale'):
+            self.assertIn(needle, fix)
+
 class IntegrityTests(unittest.TestCase):
     def test_verified_v8_image_has_no_integrity_problems(self):
         if not V8_REF.is_file():
@@ -201,11 +215,17 @@ class BuiltImageTests(unittest.TestCase):
         for p in ("etc/init/98-permissive.rc", "bin/permissive.sh",
                   "etc/init/99-factoryhal-stop.rc", "bin/factoryhal-stop.sh",
                   "etc/init/99-camerahal-watchdog.rc", "bin/camerahal-watchdog.sh",
-                  "etc/init/99-perf-tune.rc", "bin/perf-tune.sh"):
+                  "etc/init/99-perf-tune.rc", "bin/perf-tune.sh",
+                  "etc/init/99-fstrim-boot.rc", "bin/fstrim-boot.sh"):
             self.assertIn(p, names)
         rc = b["read_file"](str(V9_IMG), "etc/init/99-factoryhal-stop.rc").decode()
         self.assertIn("class main", rc)
         self.assertNotIn("post_fs_data", rc)
+        perf = b["read_file"](str(V9_IMG), "bin/perf-tune.sh").decode()
+        for needle in ("vm.page-cluster", "vm.watermark_scale_factor", "vm.dirty_ratio",
+                       "read_ahead_kb", "add_random", "rq_affinity", "schedtune.boost",
+                       "window_animation_scale"):
+            self.assertIn(needle, perf)
 
     def test_v8_feature_parity_and_vndk_trim(self):
         b = load_builder()
