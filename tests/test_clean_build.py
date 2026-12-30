@@ -195,6 +195,8 @@ class BuiltImageTests(unittest.TestCase):
             "debug.sf.nobootanimation=1",
             "persist.sys.phh.disable_audio_effects=1",
             "dalvik.vm.dex2oat-threads=2",
+            "aaudio.mmap_policy=2",
+            "aaudio.mmap_exclusive_policy=2",
             "ro.cph1909.repack.version=v9.1-wip",
             "ro.cph1909.repack.device=CPH1909",
             "ro.cph1909.repack.build=2026-12-26",

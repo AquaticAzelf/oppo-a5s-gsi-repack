@@ -697,6 +697,11 @@ def build(base_xz=None, output=None, aggressive=True):
         "ro.logd.size.stats": "64K",
         "dalvik.vm.dex2oat-threads": "2",
         "dalvik.vm.boot-dex2oat-threads": "2",
+        # MTK/GSI audio HAL: disable AAudio MMAP to avoid audio-start stalls
+        # (e.g. Facebook video freezes when audio turns on; Insta may use a
+        # different path). Low risk: falls back to legacy audio path.
+        "aaudio.mmap_policy": "2",
+        "aaudio.mmap_exclusive_policy": "2",
         "ro.cph1909.repack.version": "v9.1-wip",
         "ro.cph1909.repack.device": "CPH1909",
         "ro.cph1909.repack.build": "2026-12-26",
